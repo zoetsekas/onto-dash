@@ -1,0 +1,32 @@
+@prefix rr:  <http://www.w3.org/ns/r2rml#> .
+@prefix fin: <http://example.org/finance#> .
+@prefix map: <http://example.org/finance/map#> .
+
+map:Portfolio a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "portfolio" ] ;
+    rr:subjectMap [ rr:template "http://example.org/finance/portfolio/{portfolio_id}" ; rr:class fin:Portfolio ] ;
+    rr:predicateObjectMap [ rr:predicate fin:portfolioName ; rr:objectMap [ rr:column "name" ] ] ;
+    rr:predicateObjectMap [ rr:predicate fin:strategy ; rr:objectMap [ rr:column "strategy" ] ] .
+
+map:Security a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "security" ] ;
+    rr:subjectMap [ rr:template "http://example.org/finance/security/{security_id}" ; rr:class fin:Security ] ;
+    rr:predicateObjectMap [ rr:predicate fin:ticker ; rr:objectMap [ rr:column "ticker" ] ] ;
+    rr:predicateObjectMap [ rr:predicate fin:sector ; rr:objectMap [ rr:column "sector" ] ] ;
+    rr:predicateObjectMap [ rr:predicate fin:assetClass ; rr:objectMap [ rr:column "asset_class" ] ] ;
+    rr:predicateObjectMap [ rr:predicate fin:currency ; rr:objectMap [ rr:column "currency" ] ] .
+
+map:Position a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "position" ] ;
+    rr:subjectMap [ rr:template "http://example.org/finance/position/{position_id}" ; rr:class fin:Position ] ;
+    rr:predicateObjectMap [ rr:predicate fin:quantity ; rr:objectMap [ rr:column "quantity" ] ] ;
+    rr:predicateObjectMap [ rr:predicate fin:price ; rr:objectMap [ rr:column "price" ] ] ;
+    rr:predicateObjectMap [ rr:predicate fin:asOfDate ; rr:objectMap [ rr:column "as_of_date" ] ] ;
+    rr:predicateObjectMap [
+        rr:predicate fin:heldIn ;
+        rr:objectMap [ rr:parentTriplesMap map:Portfolio ;
+                       rr:joinCondition [ rr:child "portfolio_id" ; rr:parent "portfolio_id" ] ] ] ;
+    rr:predicateObjectMap [
+        rr:predicate fin:ofSecurity ;
+        rr:objectMap [ rr:parentTriplesMap map:Security ;
+                       rr:joinCondition [ rr:child "security_id" ; rr:parent "security_id" ] ] ] .

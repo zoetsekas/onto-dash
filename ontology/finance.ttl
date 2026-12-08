@@ -1,0 +1,68 @@
+@prefix fin:  <http://example.org/finance#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---- vocabulary markers -------------------------------------------------
+fin:Measure   a owl:Class ; rdfs:comment "An aggregate business metric (not expressible in plain R2RML)." .
+fin:Dimension a owl:Class ; rdfs:comment "A property users may group or filter by." .
+
+# ---- classes -------------------------------------------------------------
+fin:Portfolio a owl:Class ; rdfs:label "Portfolio" ; skos:definition "A managed collection of positions." .
+fin:Security  a owl:Class ; rdfs:label "Security"  ; skos:definition "A tradable instrument." .
+fin:Position  a owl:Class ; rdfs:label "Position"  ; skos:definition "A holding of a security in a portfolio on a date." .
+
+# ---- dimensions ----------------------------------------------------------
+fin:portfolioName a owl:DatatypeProperty, fin:Dimension ;
+    rdfs:label "Portfolio" ; skos:altLabel "portfolio name", "fund", "book" ;
+    rdfs:domain fin:Portfolio ; rdfs:range xsd:string .
+fin:strategy a owl:DatatypeProperty, fin:Dimension ;
+    rdfs:label "Strategy" ; skos:altLabel "investment strategy", "risk profile" ;
+    rdfs:domain fin:Portfolio ; rdfs:range xsd:string .
+fin:sector a owl:DatatypeProperty, fin:Dimension ;
+    rdfs:label "Sector" ; skos:altLabel "industry sector", "gics sector" ;
+    rdfs:domain fin:Security ; rdfs:range xsd:string .
+fin:assetClass a owl:DatatypeProperty, fin:Dimension ;
+    rdfs:label "Asset Class" ; skos:altLabel "asset type" ;
+    rdfs:domain fin:Security ; rdfs:range xsd:string .
+fin:ticker a owl:DatatypeProperty, fin:Dimension ;
+    rdfs:label "Ticker" ; skos:altLabel "symbol" ;
+    rdfs:domain fin:Security ; rdfs:range xsd:string .
+fin:currency a owl:DatatypeProperty, fin:Dimension ;
+    rdfs:label "Currency" ; skos:altLabel "ccy" ;
+    rdfs:domain fin:Security ; rdfs:range xsd:string .
+fin:asOfDate a owl:DatatypeProperty, fin:Dimension ;
+    rdfs:label "As-of Date" ; skos:altLabel "date", "valuation date", "position date" ;
+    rdfs:domain fin:Position ; rdfs:range xsd:date .
+
+# ---- measure inputs (properties, not user-facing dimensions) ------------
+fin:quantity a owl:DatatypeProperty ; rdfs:label "Quantity" ; rdfs:domain fin:Position ; rdfs:range xsd:decimal .
+fin:price    a owl:DatatypeProperty ; rdfs:label "Price"    ; rdfs:domain fin:Position ; rdfs:range xsd:decimal .
+
+# ---- relationships -------------------------------------------------------
+fin:heldIn     a owl:ObjectProperty ; rdfs:domain fin:Position ; rdfs:range fin:Portfolio .
+fin:ofSecurity a owl:ObjectProperty ; rdfs:domain fin:Position ; rdfs:range fin:Security .
+
+# ---- measures ------------------------------------------------------------
+# fin:expression refers to datatype properties of fin:onClass as {localName}.
+fin:MarketValue a fin:Measure ;
+    rdfs:label "Market Value" ; skos:altLabel "MV", "aum", "assets under management", "notional value" ;
+    skos:definition "Quantity multiplied by price, summed over the selected positions." ;
+    fin:onClass fin:Position ; fin:aggregation "SUM" ; fin:expression "{quantity} * {price}" .
+
+fin:TotalQuantity a fin:Measure ;
+    rdfs:label "Total Quantity" ; skos:altLabel "units", "shares held" ;
+    skos:definition "Sum of units held." ;
+    fin:onClass fin:Position ; fin:aggregation "SUM" ; fin:expression "{quantity}" .
+
+fin:PositionCount a fin:Measure ;
+    rdfs:label "Position Count" ; skos:altLabel "number of positions", "holdings count" ;
+    skos:definition "Number of position rows." ;
+    fin:onClass fin:Position ; fin:aggregation "COUNT" ; fin:expression "*" .
+
+fin:AveragePrice a fin:Measure ;
+    rdfs:label "Average Price" ; skos:altLabel "avg price" ;
+    skos:definition "Simple (unweighted) average of position prices." ;
+    fin:onClass fin:Position ; fin:aggregation "AVG" ; fin:expression "{price}" .

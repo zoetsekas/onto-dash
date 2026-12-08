@@ -1,0 +1,23 @@
+{
+  "title": "Portfolio overview",
+  "description": "Latest market value by portfolio and sector.",
+  "widgets": [
+    {"id": "total_mv", "type": "kpi", "title": "Total market value (latest)",
+     "measure": "Market Value",
+     "filters": [{"term": "As-of Date", "op": "=", "value": "@latest"}]},
+    {"id": "mv_by_portfolio", "type": "bar", "title": "Market value by portfolio",
+     "measure": "Market Value", "by": ["Portfolio"],
+     "filters": [{"term": "As-of Date", "op": "=", "value": "@latest"}]},
+    {"id": "mv_by_sector", "type": "bar", "title": "AQA_BALANCED market value by sector",
+     "measure": "MV", "by": ["Sector"],
+     "filters": [{"term": "As-of Date", "op": "=", "value": "@latest"},
+                 {"term": "Portfolio", "op": "=", "value": "AQA_BALANCED"}]},
+    {"id": "mv_trend", "type": "line", "title": "Market value over time by strategy",
+     "measure": "Market Value", "by": ["As-of Date", "Strategy"],
+     "sort": {"by": "As-of Date", "dir": "asc"}},
+    {"id": "holdings", "type": "table", "title": "Top holdings",
+     "measure": "Market Value", "by": ["Portfolio", "Ticker"],
+     "filters": [{"term": "As-of Date", "op": "=", "value": "@latest"}],
+     "limit": 10}
+  ]
+}
