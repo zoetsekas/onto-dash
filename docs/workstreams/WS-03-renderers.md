@@ -1,11 +1,12 @@
 # WS-03: Renderers
 
-- ADRs: 0006
+- ADRs: 0006, 0012
 - Goal: render any valid spec in the target UI stacks.
 
 ## Scope
-- Phase 1: Streamlit interpreter with a fixed widget library.
-- Phase 2: deterministic template generation of FastAPI backend plus Node UI.
+- Streamlit interpreter as a reference renderer and demo (exists).
+- Primary UI: React renderer for the spec's widget library, served by the FastAPI backend (ADR 0012); the live-editing behavior is WS-09.
+- Optional later: deterministic template generation of standalone apps, if still needed.
 - Phase 3 (only if needed): sandboxed LLM-written custom components.
 - Layout, filters shared across widgets, export, theming.
 
@@ -16,4 +17,4 @@ Streamlit renderer with kpi, bar, line, table, lineage and SQL expanders. Smoke-
 Phase 1 covers the agreed widget set; Phase 2 produces a runnable app from the same spec.
 
 ## Open questions
-Streamlit only, or also the Node UI; which charting library; export formats.
+Which charting library; export formats; whether standalone generated apps are still needed.

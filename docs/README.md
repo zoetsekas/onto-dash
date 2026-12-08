@@ -14,11 +14,13 @@ Design is captured here first; implementation follows the workstreams.
 | [0003](adr/0003-ontology-and-r2rml-as-semantic-source-of-truth.md) | Ontology plus R2RML is the semantic source of truth | Accepted |
 | [0004](adr/0004-measures-defined-in-ontology.md) | Measures are declared in the ontology, not in R2RML | Accepted (execution layer open) |
 | [0005](adr/0005-deterministic-spec-compiler.md) | Deterministic compiler from spec to SQL | Accepted |
-| [0006](adr/0006-spec-interpreting-renderer-before-code-generation.md) | Spec-interpreting renderer first, code generation later | Accepted |
+| [0006](adr/0006-spec-interpreting-renderer-before-code-generation.md) | Spec-interpreting renderer first, code generation later | Accepted (amended by 0012) |
 | [0007](adr/0007-llm-adaptation-strategy.md) | Prompting and tools before skills, plugins or LoRA | Proposed |
 | [0008](adr/0008-guided-prompting-ux.md) | Ontology-driven guidance for users | Proposed |
 | [0009](adr/0009-security-and-governance.md) | Security, entitlements and auditability | Proposed |
 | [0010](adr/0010-query-execution-backend.md) | Query execution backend (in-process SQL vs Ontop vs metrics layer) | Proposed |
+| [0011](adr/0011-live-chat-and-preview-editing.md) | Live chat-and-preview editing with spec patches | Accepted |
+| [0012](adr/0012-fastapi-react-websocket-ui-stack.md) | FastAPI, React and WebSockets as the primary UI stack | Accepted |
 
 ## Workstream index
 | WS | Title | Status |
@@ -31,5 +33,6 @@ Design is captured here first; implementation follows the workstreams.
 | [WS-06](workstreams/WS-06-security-governance.md) | Security and governance | Not started |
 | [WS-07](workstreams/WS-07-evaluation.md) | Evaluation and quality | Started (unit tests only) |
 | [WS-08](workstreams/WS-08-platform.md) | Platform and developer experience | Not started |
+| [WS-09](workstreams/WS-09-live-editing.md) | Live chat-and-preview editing | Not started |
 
 "Started" means a thin prototype slice exists in this repo; it does not mean the workstream is done.
