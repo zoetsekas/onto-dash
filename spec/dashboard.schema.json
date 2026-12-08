@@ -20,6 +20,23 @@
         "value": {}
       }
     },
+    "mathjson_op": {
+      "enum": ["Add", "Subtract", "Multiply", "Divide", "Power", "Sqrt", "Ln", "Exp", "Abs", "Negate"]
+    },
+    "mathjson_operand": {
+      "oneOf": [
+        {"type": "string", "minLength": 1},
+        {"type": "number"},
+        {"$ref": "#/$defs/mathjson"}
+      ]
+    },
+    "mathjson": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "prefixItems": [{"$ref": "#/$defs/mathjson_op"}],
+      "items": {"$ref": "#/$defs/mathjson_operand"}
+    },
     "widget": {
       "type": "object",
       "required": ["id", "type", "measure"],
@@ -28,7 +45,12 @@
         "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
         "type": {"enum": ["bar", "line", "table", "kpi"]},
         "title": {"type": "string"},
-        "measure": {"type": "string"},
+        "measure": {
+          "oneOf": [
+            {"type": "string", "minLength": 1},
+            {"$ref": "#/$defs/mathjson"}
+          ]
+        },
         "by": {"type": "array", "items": {"type": "string"}, "maxItems": 3},
         "filters": {"type": "array", "items": {"$ref": "#/$defs/filter"}},
         "sort": {

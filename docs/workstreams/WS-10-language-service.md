@@ -6,6 +6,7 @@
 ## Scope
 - Language service core on the catalog: term index with fuzzy ranking, context-aware completion, hover with
   definitions and lineage, diagnostics with suggestions, code actions, semantic tokens.
+- Autocomplete for **UI elements** (`kpi`, `bar`, `line`, `table`, `by`, `filters`, `sort`, `limit`, `@latest`, filter operators) and **MathJSON operators** (`Add`, `Subtract`, `Multiply`, `Divide`, `Power`, `Sqrt`, `Ln`, `Exp`, `Abs`, `Negate`) alongside business terms.
 - LSP server (pygls or equivalent) with WebSocket and stdio transports; capability negotiation and tests
   using an LSP test client.
 - Web integration: choose and integrate a browser editor with an LSP client; term chips; fallback to a plain

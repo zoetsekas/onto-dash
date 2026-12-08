@@ -5,3 +5,7 @@ __pycache__/
 *.sqlite
 *.db
 .env
+checkpoints/
+ontology/fibo/
+web/node_modules/
+web/dist/

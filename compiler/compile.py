@@ -66,12 +66,23 @@ class _Query:
         raise SpecError(f"'{term_label}' cannot be reached from {self.base.table} with a single join")
 
 
-def compile_widget(cat: Catalog, w: dict) -> Compiled:
-    m = cat.measure(w["measure"])
-    base = cat.map_for_class(m.on_class)
-    q = _Query(cat, base)
+def _collect_measures(cat: Catalog, expr: str | list) -> list:
+    """Resolve all Measure objects referenced by a measure name or MathJSON AST."""
+    if isinstance(expr, str):
+        return [cat.measure(expr)]
+    if isinstance(expr, (int, float)) and not isinstance(expr, bool):
+        return []
+    if not isinstance(expr, list) or len(expr) < 2:
+        raise SpecError(f"Invalid MathJSON expression: {expr!r}")
+    out = []
+    for arg in expr[1:]:
+        if isinstance(arg, (str, list)):
+            out.extend(_collect_measures(cat, arg))
+    return out
 
-    # measure expression
+
+def _compile_measure_leaf(cat: Catalog, q: _Query, base: TriplesMap, m) -> str:
+    """Compile a single ontology Measure into its SQL aggregate expression."""
     def sub(match: re.Match) -> str:
         prop = cat.property_by_local_name(match.group(1))
         return q.col(prop, cat.display.get(prop, match.group(1)))
@@ -81,6 +92,96 @@ def compile_widget(cat: Catalog, w: dict) -> Compiled:
     else:
         inner = PLACEHOLDER.sub(sub, m.expression)
         agg_sql = f"{m.aggregation}({inner})"
+    q.lineage[m.label] = f"{m.aggregation}({m.expression}) on {base.table}"
+    return agg_sql
+
+
+def _compile_mathjson(cat: Catalog, q: _Query, base: TriplesMap, expr: str | int | float | list) -> str:
+    """Compile a strict MathJSON AST into safe SQL over aggregate measures."""
+    if isinstance(expr, str):
+        return _compile_measure_leaf(cat, q, base, cat.measure(expr))
+    if isinstance(expr, (int, float)) and not isinstance(expr, bool):
+        return repr(float(expr)) if isinstance(expr, float) else str(expr)
+    if not isinstance(expr, list) or len(expr) < 2:
+        raise SpecError(f"Invalid MathJSON expression: {expr!r}")
+
+    op, args = expr[0], expr[1:]
+    compiled_args = [_compile_mathjson(cat, q, base, a) for a in args]
+
+    if op == "Add":
+        if len(compiled_args) < 2:
+            raise SpecError("MathJSON 'Add' requires at least 2 arguments")
+        return "(" + " + ".join(compiled_args) + ")"
+    if op == "Multiply":
+        if len(compiled_args) < 2:
+            raise SpecError("MathJSON 'Multiply' requires at least 2 arguments")
+        return "(" + " * ".join(compiled_args) + ")"
+    if op == "Subtract":
+        if len(compiled_args) != 2:
+            raise SpecError("MathJSON 'Subtract' requires exactly 2 arguments")
+        return f"({compiled_args[0]} - {compiled_args[1]})"
+    if op == "Divide":
+        if len(compiled_args) != 2:
+            raise SpecError("MathJSON 'Divide' requires exactly 2 arguments")
+        return f"(CAST({compiled_args[0]} AS REAL) / NULLIF({compiled_args[1]}, 0))"
+    if op == "Power":
+        if len(compiled_args) != 2:
+            raise SpecError("MathJSON 'Power' requires exactly 2 arguments")
+        return f"POWER({compiled_args[0]}, {compiled_args[1]})"
+    if op == "Sqrt":
+        if len(compiled_args) != 1:
+            raise SpecError("MathJSON 'Sqrt' requires exactly 1 argument")
+        return f"SQRT(CASE WHEN {compiled_args[0]} >= 0 THEN {compiled_args[0]} END)"
+    if op == "Ln":
+        if len(compiled_args) != 1:
+            raise SpecError("MathJSON 'Ln' requires exactly 1 argument")
+        return f"LN(CASE WHEN {compiled_args[0]} > 0 THEN {compiled_args[0]} END)"
+    if op == "Exp":
+        if len(compiled_args) != 1:
+            raise SpecError("MathJSON 'Exp' requires exactly 1 argument")
+        return f"EXP({compiled_args[0]})"
+    if op == "Abs":
+        if len(compiled_args) != 1:
+            raise SpecError("MathJSON 'Abs' requires exactly 1 argument")
+        return f"ABS({compiled_args[0]})"
+    if op == "Negate":
+        if len(compiled_args) != 1:
+            raise SpecError("MathJSON 'Negate' requires exactly 1 argument")
+        return f"(-({compiled_args[0]}))"
+    raise SpecError(f"Unsupported MathJSON operator: {op!r}")
+
+
+def _format_mathjson(cat: Catalog, expr: str | int | float | list) -> str:
+    """Format a measure name or MathJSON AST into readable business-language text."""
+    if isinstance(expr, str):
+        return cat.measure(expr).label
+    if isinstance(expr, (int, float)) and not isinstance(expr, bool):
+        return str(expr)
+    op, args = expr[0], [_format_mathjson(cat, a) for a in expr[1:]]
+    symbols = {"Add": " + ", "Subtract": " - ", "Multiply": " * ", "Divide": " / "}
+    if op in symbols:
+        return f"({symbols[op].join(args)})"
+    if op == "Power":
+        return f"({args[0]} ^ {args[1]})"
+    if op == "Negate":
+        return f"(-{args[0]})"
+    return f"{op}({', '.join(args)})"
+
+
+def compile_widget(cat: Catalog, w: dict) -> Compiled:
+    raw_measure = w["measure"]
+    is_formula = isinstance(raw_measure, list)
+    measures = _collect_measures(cat, raw_measure)
+    if not measures:
+        raise SpecError("Measure expression must reference at least one ontology measure")
+    on_classes = {m.on_class for m in measures}
+    if len(on_classes) != 1:
+        raise SpecError("All measures in a MathJSON formula must share the same ontology class")
+
+    base = cat.map_for_class(measures[0].on_class)
+    q = _Query(cat, base)
+    agg_sql = _compile_mathjson(cat, q, base, raw_measure)
+    measure_col = "value" if is_formula else measures[0].label
 
     dims = [(cat.dimension(t), t) for t in w.get("by", [])]
     select_cols, group_cols, names = [], [], []
@@ -90,9 +191,8 @@ def compile_widget(cat: Catalog, w: dict) -> Compiled:
         select_cols.append(f'{c} AS "{label}"')
         group_cols.append(c)
         names.append(label)
-    select_cols.append(f'{agg_sql} AS "{m.label}"')
-    names.append(m.label)
-    q.lineage[m.label] = f"{m.aggregation}({m.expression}) on {base.table}"
+    select_cols.append(f'{agg_sql} AS "{measure_col}"')
+    names.append(measure_col)
 
     where, params = [], []
     for f in w.get("filters", []):
@@ -126,12 +226,15 @@ def compile_widget(cat: Catalog, w: dict) -> Compiled:
 
     order = w.get("sort")
     if order:
-        key = cat.display.get(cat.resolve(order["by"]))
+        if is_formula and order["by"] == "value":
+            key = "value"
+        else:
+            key = cat.display.get(cat.resolve(order["by"]))
         if key not in names:
             raise SpecError(f"Sort term '{order['by']}' must be the measure or one of the 'by' terms")
         sql += f'\nORDER BY "{key}" {order.get("dir", "desc").upper()}'
     elif group_cols and w["type"] != "line":
-        sql += f'\nORDER BY "{m.label}" DESC'
+        sql += f'\nORDER BY "{measure_col}" DESC'
     if w.get("limit"):
         sql += f"\nLIMIT {int(w['limit'])}"
     if w["type"] == "kpi" and w.get("by"):
@@ -146,8 +249,7 @@ def compile_spec(cat: Catalog, spec: dict) -> list[Compiled]:
 
 def interpretation(cat: Catalog, w: dict) -> str:
     """Business-language echo of what the widget will show."""
-    m = cat.measure(w["measure"])
-    text = m.label
+    text = _format_mathjson(cat, w["measure"])
     if w.get("by"):
         text += " by " + ", ".join(cat.display[cat.dimension(t)] for t in w["by"])
     parts = []

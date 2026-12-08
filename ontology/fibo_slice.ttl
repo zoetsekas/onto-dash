@@ -1,0 +1,892 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/Account> a owl:Class ;
+    rdfs:label "account" ;
+    skos:definition "container for records associated with a business arrangement for regular transactions and services" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/AccountAsAnAsset> a owl:Class ;
+    rdfs:label "account as an asset" ;
+    skos:definition "financial asset in the form of an account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/AccountHolder> a owl:Class ;
+    rdfs:label "account holder" ;
+    skos:definition "party that owns an account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/AccountIdentifier> a owl:Class ;
+    rdfs:label "account identifier" ;
+    skos:altLabel "account number" ;
+    skos:definition "identifier that denotes an account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/AccountOwnership> a owl:Class ;
+    rdfs:label "account ownership" ;
+    skos:definition "holding of an account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/AccountProvider> a owl:Class ;
+    rdfs:label "account provider" ;
+    skos:definition "party that provides and services an account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/AccountSpecificServiceAgreement> a owl:Class ;
+    rdfs:label "account-specific service agreement" ;
+    skos:definition "service-agreement that is account-specific, applicable in cases where a client might hold multiple accounts with differing terms and conditions" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/AccountStatement> a owl:Class ;
+    rdfs:label "account statement" ;
+    skos:definition "periodic summary of account activity for a given period of time" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/AccountingTransaction> a owl:Class ;
+    rdfs:label "accounting transaction" ;
+    skos:definition "event recognized by an entry in the records of an account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/Balance> a owl:Class ;
+    rdfs:label "balance" ;
+    skos:definition "amount of money available or owed" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/BankAccountIdentifier> a owl:Class ;
+    rdfs:label "bank account identifier" ;
+    skos:altLabel "bank account number" ;
+    skos:definition "identifier that identifies a demand deposit account provided by a bank" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/BankIdentifier> a owl:Class ;
+    rdfs:label "bank identifier" ;
+    skos:altLabel "bank number" ;
+    skos:definition "identifier that uniquely identifies the financial institution and, when appropriate, the branch of that financial institution servicing an account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/BasicBankAccountIdentifier> a owl:Class ;
+    rdfs:label "basic bank account identifier" ;
+    skos:altLabel "basic bank account number" ;
+    skos:definition "identifier that uniquely identifies an individual account at a specific financial institution in a particular country and which includes a bank identifier of the financial institution servicing that account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/BrokerageAccount> a owl:Class ;
+    rdfs:label "brokerage account" ;
+    skos:definition "account offered by a broker that allows the investor to deposit funds and place investment orders" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/CertificateOfDeposit> a owl:Class ;
+    rdfs:label "certificate of deposit"@en ;
+    skos:definition "cash instrument associated with a time deposit account that cannot be withdrawn for a certain period of time (term)"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/ChartOfAccounts> a owl:Class ;
+    rdfs:label "chart of accounts" ;
+    skos:definition "structured system of financial account codes used to classify, record, and organize an entity's financial transactions in accordance with applicable legal, regulatory, and reporting requirements" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/CloseDate> a owl:Class ;
+    rdfs:label "close date" ;
+    skos:definition "date on which something was closed" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/CommercialLendingService> a owl:Class ;
+    rdfs:label "commercial lending service" ;
+    skos:definition "service involving the extension of credit to support business activities" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/CustomerAccount> a owl:Class ;
+    rdfs:label "customer account" ;
+    skos:altLabel "financial service account" ;
+    skos:definition "account that represents an identified, named collection of balances and cumulative totals used to summarize customer transaction-related activity over a designated period of time" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/CustomerAccountHolder> a owl:Class ;
+    rdfs:label "customer account holder" ;
+    skos:definition "party that owns a customer account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/DemandDepositAccount> a owl:Class ;
+    rdfs:label "demand deposit account" ;
+    skos:definition "non-interest-bearing deposit account in which deposits are payable immediately on demand, or that are issued with an original maturity or required notice period of less than seven days, or that represent funds for which the depository institution does not reserve the right to require at least seven days' written notice of an intended withdrawal" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/DepositAccount> a owl:Class ;
+    rdfs:label "deposit account" ;
+    skos:definition "account that provides a record of money placed with a depository institution for safekeeping and management" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/DistributedLedger> a owl:Class ;
+    rdfs:label "distributed ledger" ;
+    skos:definition "ledger that is shared across a set of nodes and synchronized between the nodes using a consensus mechanism" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/DistributedLedgerTechnology> a owl:Class ;
+    rdfs:label "distributed ledger technology" ;
+    skos:definition "method that enables the operation and use of distributed ledgers" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/Fee> a owl:Class ;
+    rdfs:label "fee" ;
+    skos:definition "charge for services performed" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/GeneralLedger> a owl:Class ;
+    rdfs:label "general ledger" ;
+    skos:definition "organized collection of ledger accounts used to record and summarize changes in position as transactions are posted during an accounting period" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/IndividualTransaction> a owl:Class ;
+    rdfs:label "individual transaction" ;
+    skos:definition "event that has a monetary impact and is documented in the records associated with an account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/InternationalBankAccountIdentifier> a owl:Class ;
+    rdfs:label "international bank account identifier" ;
+    skos:altLabel "international bank account number" ;
+    skos:definition "identifier for a bank account that is an expanded version of the basic bank account number (BBAN), intended for use internationally" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/InvestmentAccount> a owl:Class ;
+    rdfs:label "investment account" ;
+    skos:definition "account that provides a record of deposits of funds and/or securities held at a financial institution" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/InvestmentOrDepositAccount> a owl:Class ;
+    rdfs:label "investment or deposit account" ;
+    skos:definition "account associated with a product or service that requires the account holder to provide funds for management by the account provider" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/Ledger> a owl:Class ;
+    rdfs:label "ledger" ;
+    skos:definition "organized record of business activities and transactions" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/LedgerAccount> a owl:Class ;
+    rdfs:label "ledger account" ;
+    skos:definition "individual record for one element or sub-element in a ledger that records and summarizes increases, decreases, and balances associated with that specific element" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/LedgerAccountClassifier> a owl:Class ;
+    rdfs:label "ledger account classifier" ;
+    skos:definition "classifier used to organize an entity's financial accounts in accordance with applicable legal, regulatory, and reporting requirements" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/LendingOfficer> a owl:Class ;
+    rdfs:label "lending officer" ;
+    skos:definition "corporate officer that has overarching responsibility for the relationship with a specific borrower or account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/LoanOrCreditAccount> a owl:Class ;
+    rdfs:label "loan or credit account" ;
+    skos:definition "account associated with a service in which the account holder receives funds from the account provider under certain terms and conditions for repayment" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/NonTransactionDepositAccount> a owl:Class ;
+    rdfs:label "non-transaction deposit account" ;
+    skos:definition "any deposit account that is not explicitly considered a transaction account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/OpenDate> a owl:Class ;
+    rdfs:label "open date" ;
+    skos:definition "date on which something was created" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/PaymentDueDate> a owl:Class ;
+    rdfs:label "payment due date" ;
+    skos:definition "date by which payment of the current outstanding balance, part thereof, or a minimum amount due must be made to the creditor" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/PostingDate> a owl:Class ;
+    rdfs:label "posting date" ;
+    skos:definition "date that determines in which posting period a document or journal entry is added to an account record" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/RelationshipManager> a owl:Class ;
+    rdfs:label "relationship manager" ;
+    skos:altLabel "account manager" ;
+    skos:definition "responsible party who manages a client's account and oversees their relationship with the service provider" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/TimeCertificateOfDepositAccount> a owl:Class ;
+    rdfs:label "time certificate of deposit account" ;
+    skos:definition "time deposit account that allows deposits evidenced by a negotiable or nonnegotiable instrument, or a deposit in book entry form evidenced by a receipt or similar acknowledgement issued by the bank, that provides, on its face, that the amount of such deposit is payable to the bearer, to any specified person, or to the order of a specified person, as follows: (1) on a certain date not less than seven days after the date of deposit, (2) at the expiration of a specified period not less than seven days after the date of the deposit, or (3) upon written notice to the bank which is to be given not less than seven days before the date of withdrawal." .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/TimeDepositAccount> a owl:Class ;
+    rdfs:label "time deposit account" ;
+    skos:definition "deposit account that the depositor does not have a right, and is not permitted, to make withdrawals from within six days after the date of deposit unless the deposit is subject to an early withdrawal penalty of at least seven days' simple interest on amounts withdrawn within the first six days after deposit" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/TimeDepositOpenAccount> a owl:Class ;
+    rdfs:label "time deposit open account" ;
+    skos:definition "time deposit account that allows deposits (other than time certificates of deposit) for which there is in force a written contract with the depositor that neither the whole nor any part of such deposit may be withdrawn prior to (1) the date of maturity, which shall be not less than seven days after the date of the deposit, or (2) the expiration of a specified period of written notice of not less than seven days" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/TransactionCategory> a owl:Class ;
+    rdfs:label "transaction category" ;
+    skos:definition "high-level classifier for an individual transaction" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/TransactionDate> a owl:Class ;
+    rdfs:label "transaction date" ;
+    skos:definition "date on which a specific transaction was initiated" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/TransactionDepositAccount> a owl:Class ;
+    rdfs:label "transaction deposit account" ;
+    skos:definition "deposit account from which the depositor / account holder is permitted to make transfers or withdrawals by negotiable / transferable instruments, payment orders of withdrawal, telephone transfers, and so forth, and that may be accessible via an electronic device such as an automated teller machine (ATM), remote service unit (RSU), mobile device, and by debit card" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/TransactionIdentifier> a owl:Class ;
+    rdfs:label "transaction identifier" ;
+    skos:definition "identifier for an individual transaction associated with an account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/TransactionRecord> a owl:Class ;
+    rdfs:label "transaction record" ;
+    skos:definition "record of transactions associated with an account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/TransactionRecordIdentifier> a owl:Class ;
+    rdfs:label "transaction record identifier" ;
+    skos:definition "unique identifier for record of transactions" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/TransactionSubcategory> a owl:Class ;
+    rdfs:label "transaction subcategory" ;
+    skos:definition "second-level classifier for a transaction, e.g., direct deposit, check, cash advance, withdrawal, payment, purchase, and so forth" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/appliesToAccount> a owl:ObjectProperty ;
+    rdfs:label "applies to account" ;
+    skos:definition "indicates the account to which the transaction record or individual transaction applies" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/hasBalance> a owl:ObjectProperty ;
+    rdfs:label "has balance" ;
+    skos:definition "relates an account to the net amount of money available in that account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/hasCloseDate> a owl:ObjectProperty ;
+    rdfs:label "has close date" ;
+    skos:definition "relates something to the date that it was closed" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/hasCorrespondingAccount> a owl:ObjectProperty ;
+    rdfs:label "has corresponding account" ;
+    skos:definition "relates a credit agreement to an account used as the basis for managing transactions" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/hasEndingBalance> a owl:ObjectProperty ;
+    rdfs:label "has ending balance" ;
+    skos:definition "relates an account statement to the amount of money available in that account at the end of the statement period" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/hasOpenDate> a owl:ObjectProperty ;
+    rdfs:label "has open date" ;
+    skos:definition "relates something to the date that it was created" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/hasPaymentDueDate> a owl:ObjectProperty ;
+    rdfs:label "has payment due date" ;
+    skos:definition "indicates the date by which payment of some amount must be made to the creditor" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/hasPostingDate> a owl:ObjectProperty ;
+    rdfs:label "has posting date" ;
+    skos:definition "indicates the date that the transaction was posted to the account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/hasPrimaryAccountHolder> a owl:ObjectProperty ;
+    rdfs:label "has primary account holder" ;
+    skos:altLabel "has primary account owner" ;
+    skos:definition "relates an account to a client or customer that is considered the primary owner of the account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/hasSecondaryAccountHolder> a owl:ObjectProperty ;
+    rdfs:label "has secondary account holder" ;
+    skos:altLabel "has account co-owner",
+        "has secondary account owner" ;
+    skos:definition "relates an account to a client or customer that is considered a secondary, co-owner of the account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/hasStartingBalance> a owl:ObjectProperty ;
+    rdfs:label "has starting balance" ;
+    skos:definition "relates an account statement to the amount of money available in that account at the beginning of the statement period" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/hasTransactionDate> a owl:ObjectProperty ;
+    rdfs:label "has transaction date" ;
+    skos:definition "indicates the date on which the transaction actually occurred" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/hasTransactionDescription> a owl:DatatypeProperty ;
+    rdfs:label "has transaction description" ;
+    skos:definition "provides a textual description of the transaction" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/hasTransactionRecordStatus> a owl:DatatypeProperty ;
+    rdfs:label "has transaction record status" ;
+    skos:definition "indicates the status of the transaction record" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/involvesMerchant> a owl:ObjectProperty ;
+    rdfs:label "involves merchant" ;
+    skos:definition "indicates the merchant (seller) involved in the transaction" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/isLinkedToAccount> a owl:ObjectProperty ;
+    rdfs:label "is linked to account" ;
+    skos:definition "connects a given customer account to another customer account" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/recordsTransaction> a owl:ObjectProperty ;
+    rdfs:label "records transaction" ;
+    skos:definition "links an account statement to the individual transactions it documents" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/AmountOfMoney> a owl:Class ;
+    rdfs:label "amount of money" ;
+    skos:altLabel "cash" ;
+    skos:definition "amount of readily available cash in banknotes and coins" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/CalculatedPrice> a owl:Class ;
+    rdfs:label "calculated price" ;
+    skos:definition "monetary price determined by a formula" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/Currency> a owl:Class ;
+    rdfs:label "currency" ;
+    skos:altLabel "currency unit",
+        "monetary unit" ;
+    skos:definition "medium of exchange value, defined by reference to the geographical location of the monetary authorities responsible for it" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/CurrencyBasket> a owl:Class ;
+    rdfs:label "currency basket" ;
+    skos:definition "selected group of currencies, in which the weighted average is used as a measure of the value or the amount of an obligation" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/CurrencyIdentifier> a owl:Class ;
+    rdfs:label "currency identifier" ;
+    skos:definition "sequence of characters representing some currency" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/ExchangeRate> a owl:Class ;
+    rdfs:label "exchange rate" ;
+    skos:definition "rate at which one currency can be exchanged for another" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/Funds> a owl:Class ;
+    rdfs:label "funds" ;
+    skos:definition "artificial currency used as calculation basis for another currency(s) and accounting purposes" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/FundsIdentifier> a owl:Class ;
+    rdfs:label "funds identifier" ;
+    skos:definition "sequence of characters that can be used to uniquely identify funds" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/InterestRate> a owl:Class ;
+    rdfs:label "interest rate" ;
+    skos:definition "amount charged, expressed as a percentage of principal, in exchange for the use of assets" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/MonetaryAmount> a owl:Class ;
+    rdfs:label "monetary amount" ;
+    skos:definition "measure that is an amount of money specified in monetary units" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/MonetaryPrice> a owl:Class ;
+    rdfs:label "monetary price" ;
+    skos:definition "price that that is expressed as a monetary amount" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/PercentageMonetaryAmount> a owl:Class ;
+    rdfs:label "percentage monetary amount" ;
+    skos:definition "measure of some amount of money expressed as a percentage of some other amount, some notional amount or some concrete money amount" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/PreciousMetal> a owl:Class ;
+    rdfs:label "precious metal" ;
+    skos:definition "metal that is considered to be rare and/or have a high economic value" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/PreciousMetalIdentifier> a owl:Class ;
+    rdfs:label "precious metal identifier" ;
+    skos:definition "sequence of characters uniquely identifying the precious metal in some context" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/Price> a owl:Class ;
+    rdfs:label "price" ;
+    skos:definition "amount of money, goods, or services requested, expected, required, or given in exchange for something else" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/UnitOfAccount> a owl:Class ;
+    rdfs:label "unit of account" ;
+    skos:definition "nominal monetary unit of measure used to represent the real value (or cost) of any economic item; i.e. goods, services, assets, liabilities, income, expenses" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/UnitOfAccountIdentifier> a owl:Class ;
+    rdfs:label "unit of account identifier" ;
+    skos:definition "sequence of characters that can be used to uniquely identify a nominal monetary unit" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/UnitPrice> a owl:Class ;
+    rdfs:label "unit price" ;
+    skos:definition "monetary price expressed in relation to a well-known measurable unit by which the goods or services are allocated" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasAmount> a owl:DatatypeProperty ;
+    rdfs:label "has amount" ;
+    skos:definition "total number or quantity" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasBaseCurrency> a owl:ObjectProperty ;
+    rdfs:label "has base currency" ;
+    skos:definition "specifies a unit of currency representing R units of the dealt currency, where R is the exchange rate value, in an exchange rate" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasCurrency> a owl:ObjectProperty ;
+    rdfs:label "has currency" ;
+    skos:definition "specifies the medium of exchange value in which something, such as a monetary amount is denominated" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasDealtCurrency> a owl:ObjectProperty ;
+    rdfs:label "has dealt currency" ;
+    skos:definition "specifies a unit of currency representing the exchanged (target) currency in an exchange rate; R units of this currency represent one unit of the base currency" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasFundsType> a owl:DatatypeProperty ;
+    rdfs:label "has funds type" ;
+    skos:definition "indicates the type of funds, such as next day for US funds" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasMinorUnit> a owl:DatatypeProperty ;
+    rdfs:label "has minor unit" ;
+    skos:definition "relates a code for the minor unit of currency to the currency or fund" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasMonetaryAmount> a owl:ObjectProperty ;
+    rdfs:label "has monetary amount" ;
+    skos:definition "specifies a value for something in terms of an amount of money and the currency in which it is denoted" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasNotionalAmount> a owl:ObjectProperty ;
+    rdfs:label "has notional amount" ;
+    skos:definition "has a generally unchangeable value used for certain calculations, expressed as some monetary amount" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasNumericCode> a owl:DatatypeProperty ;
+    rdfs:label "has numeric code" ;
+    skos:definition "relates a numeric code to something, such as a currency or fund" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasPrice> a owl:ObjectProperty ;
+    rdfs:label "has price" ;
+    skos:definition "indicates the value of something expressed as an amount of money or goods" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasRateValue> a owl:DatatypeProperty ;
+    rdfs:label "has rate value" ;
+    skos:definition "has a value for a rate expressed as a number (may be a percentage or raw number)" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/isPriceFor> a owl:ObjectProperty ;
+    rdfs:label "is price for" ;
+    skos:definition "links a price to something it provides a value for" .
+
+<https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/BasketOfCreditRisks> a owl:Class ;
+    rdfs:label "basket of credit risks"@en ;
+    skos:definition "basket of instruments, legal entities, or a combination thereof collected for the purpose of analyzing risk"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/BasketOfEquities> a owl:Class ;
+    rdfs:label "basket of equities"@en ;
+    skos:definition "basket of securities whose constituents are listed shares"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/CapitalizationBasedWeightingFunction> a owl:Class ;
+    rdfs:label "capitalization-based weighting function"@en ;
+    skos:definition "weighting function derived from the relative market capitalization (share price times the number of shares outstanding) of the companies tracked by an index"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/CreditIndex> a owl:Class ;
+    rdfs:label "credit index"@en ;
+    skos:definition "reference index that is a function of credit events that change the value of an underlying portfolio"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/CreditIndexConstituent> a owl:Class ;
+    rdfs:label "credit index constituent"@en ;
+    skos:definition "constituent of a basket of credit risks"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/EquityIndex> a owl:Class ;
+    rdfs:label "equity index"@en ;
+    skos:definition "benchmark whose constituents are exclusively equity instruments"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/MarketCapitalization> a owl:Class ;
+    rdfs:label "market capitalization"@en ;
+    skos:altLabel "market cap"@en ;
+    skos:definition "expression representing the perceived value of a company as determined by the stock market at a specific point in time"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/ReferenceIndex> a owl:Class ;
+    rdfs:label "reference index"@en ;
+    skos:altLabel "benchmark"@en ;
+    skos:definition "measure of change in the value of the contents of a basket over a given period of time"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasDebtRanking> a owl:DatatypeProperty ;
+    rdfs:label "has debt ranking"@en ;
+    skos:definition "indicates the ranking of this debt instrument with respect to the credit index as a whole"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasIndexName> a owl:DatatypeProperty ;
+    rdfs:label "has index name"@en ;
+    skos:definition "specifies a formal name for the index"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasIndexValue> a owl:DatatypeProperty ;
+    rdfs:label "has index value" ;
+    skos:definition "specifies the value of a given index as of the release date" .
+
+<https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasMarketCapitalization> a owl:ObjectProperty ;
+    rdfs:label "has market capitalization"@en ;
+    skos:definition "indicates the market capitalization of some issuer as of some date"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasMarketCapitalizationValue> a owl:ObjectProperty ;
+    rdfs:label "has market capitalization value"@en ;
+    skos:definition "indicates the monetary amount representing the market capitalization of some issuer as of some date"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasOriginalNotionalValue> a owl:ObjectProperty ;
+    rdfs:label "has original notional value"@en ;
+    skos:definition "indicates the notional amount represented by the index when it is first constituted"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasPremium> a owl:ObjectProperty ;
+    rdfs:label "has premium"@en ;
+    skos:definition "indicates a premium payable for a contract based on the index"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasSpreadRange> a owl:DatatypeProperty ;
+    rdfs:label "has spread range"@en ;
+    skos:definition "the range of credit spread for the constituents of the index"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/hasUpFrontFee> a owl:ObjectProperty ;
+    rdfs:label "has up front fee"@en ;
+    skos:definition "specifies a fee payable by any party that wishes to participate in a contract based on the index after the start of its life"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/AdjustableRateDividend> a owl:Class ;
+    rdfs:label "adjustable rate dividend" ;
+    skos:definition "dividend that varies with a benchmark" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/AuctionRateDividend> a owl:Class ;
+    rdfs:label "auction rate dividend" ;
+    skos:definition "preferred share dividend whose rate is periodically reset through an auction, typically every 7, 14, 28, or 35 days" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/CommonShare> a owl:Class ;
+    rdfs:label "common share"@en-US ;
+    skos:altLabel "ordinary share"@en-GB ;
+    skos:definition "share that signifies a unit of ownership in a corporation and represents a claim on part of the corporation's assets and earnings" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/ConvertibleCommonShare> a owl:Class ;
+    rdfs:label "convertible common share" ;
+    skos:definition "common share that is convertible into another security" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/ConvertiblePreferredShare> a owl:Class ;
+    rdfs:label "convertible preferred share" ;
+    skos:definition "preferred share that includes an option for the holder to convert the shares into a fixed number of common shares after a predetermined date" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/CumulativePreferredShare> a owl:Class ;
+    rdfs:label "cumulative preferred share" ;
+    skos:definition "preferred share whose dividends, if not paid on time, accumulate until paid out" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/Custodian> a owl:Class ;
+    rdfs:label "custodian" ;
+    skos:definition "financial institution that holds customers' securities for safekeeping"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/Dividend> a owl:Class ;
+    rdfs:label "dividend" ;
+    skos:definition "announced commitment to make a specific distribution of a portion of earnings to shareholders, prorated by class of security" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/DividendDistributionMethod> a owl:Class ;
+    rdfs:label "dividend distribution method" ;
+    skos:definition "convention by which dividends are provided to shareholders" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/DividendSchedule> a owl:Class ;
+    rdfs:label "dividend schedule" ;
+    skos:definition "payment schedule indicating the dates on which dividends are due to be paid" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/EnhancedVotingShare> a owl:Class ;
+    rdfs:label "enhanced voting share"@en ;
+    skos:definition "share that confers more than one vote per share"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/EquityConversionTerms> a owl:Class ;
+    rdfs:label "equity conversion terms" ;
+    skos:definition "conversion terms specifying the details regarding conversion of shares into other securities" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/EquityPosition> a owl:Class ;
+    rdfs:label "equity position"@en ;
+    skos:definition "position in an equity instrument"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/EquityRedemptionProvision> a owl:Class ;
+    rdfs:label "equity redemption provision"@en ;
+    skos:definition "redemption provision that specifies the conditions under which the issuer or shareholder may redeem the shares"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/EquityRedemptionProvisionWithExtendableRedemptionDate> a owl:Class ;
+    rdfs:label "equity redemption provision with extendable redemption date"@en ;
+    skos:definition "equity redemption provision that allows modification of the redemption date beyond the original specified date"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/ExchangeablePreferredShare> a owl:Class ;
+    rdfs:label "exchangeable preferred share" ;
+    skos:definition "preferred share that may be exchanged for a security of another issuer" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/ExtendablePreferredShare> a owl:Class ;
+    rdfs:label "extendable preferred share" ;
+    skos:altLabel "extendible preferred share" ;
+    skos:definition "preferred share whose redemption date can be extended at the issuer or holder option" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/FixedRateDividend> a owl:Class ;
+    rdfs:label "fixed rate dividend" ;
+    skos:definition "dividend that provides a specified annual return on the nominal value (and any premium) paid on shares" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/FullyPaidShare> a owl:Class ;
+    rdfs:label "fully paid share"@en ;
+    skos:definition "share whose payment status indicates that no additional money is owed to the company by shareholders on the value of the shares"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/HardRetractablePreferredShare> a owl:Class ;
+    rdfs:label "hard retractable preferred share" ;
+    skos:definition "retractable preferred share whose retraction value must be paid in cash" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/LimitedPartnershipUnit> a owl:Class ;
+    rdfs:label "limited partnership unit"@en ;
+    skos:definition "share in a form of partnership similar to a general partnership, except that in addition to one or more general partners (GPs), there are one or more limited partners (LPs)"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/ListedShare> a owl:Class ;
+    rdfs:label "listed share"@en ;
+    skos:definition "share that is listed on at least one platform"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/NilPaidShare> a owl:Class ;
+    rdfs:label "nil paid share"@en ;
+    skos:definition "share whose payment status indicates that none of the market value has been received by the company for the shares"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/NonCumulativePreferredShare> a owl:Class ;
+    rdfs:label "non-cumulative preferred share" ;
+    skos:definition "preferred share whose dividend payments are not carried forward" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/NonParticipatingPreferredShare> a owl:Class ;
+    rdfs:label "non-participating preferred share" ;
+    skos:definition "preferred share that is not a participating preferred share" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/NonVotingShare> a owl:Class ;
+    rdfs:label "non-voting share"@en ;
+    skos:definition "share that has no voting right"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/OrdinaryDividend> a owl:Class ;
+    rdfs:label "ordinary dividend" ;
+    skos:definition "dividend that is paid to shareholders periodically" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/PartiallyPaidShare> a owl:Class ;
+    rdfs:label "partially paid share"@en ;
+    skos:definition "share whose payment status indicates that only a portion of the market value has been received by the company for the shares"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/ParticipatingPreferredShare> a owl:Class ;
+    rdfs:label "participating preferred share" ;
+    skos:definition "preferred share that, in addition to paying a stipulated dividend, gives the holder the right to participate with common share holders in additional distributions of earnings under specified conditions" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/PerpetualPreferredShare> a owl:Class ;
+    rdfs:label "perpetual preferred share" ;
+    skos:definition "preferred share that has no fixed maturity date" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/PrecedenceRight> a owl:Class ;
+    rdfs:label "precedence right" ;
+    skos:definition "right that give the shareholder higher priority with respect to certain pre-defined dividend payments over other shareholders and that pay out first in the case of liquidation" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/PreferredDividend> a owl:Class ;
+    rdfs:label "preferred dividend" ;
+    skos:definition "commitment to distribute a portion of earnings to shareholders, similar to a dividend but often with a fixed payment amount and schedule" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/PreferredShare> a owl:Class ;
+    rdfs:label "preferred share" ;
+    skos:altLabel "preference share" ;
+    skos:definition "share that pays dividends at a specified rate and has preference over common shares in the payment of dividends and liquidation of corporate assets" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/PreferredShareWithAdjustableRateDividend> a owl:Class ;
+    rdfs:label "preferred share with adjustable rate dividend" ;
+    skos:definition "preferred share whose dividend rate varies according to some benchmark" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/PreferredShareWithAuctionRateDividend> a owl:Class ;
+    rdfs:label "preferred share with auction rate dividend" ;
+    skos:definition "preferred share whose dividend rate is periodically reset through an auction, such as a Dutch auction" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/PreferredShareWithFixedMaturityDate> a owl:Class ;
+    rdfs:label "preferred share with fixed maturity date" ;
+    skos:definition "preferred share whose maturity date is set, typically according to the terms of the prospectus" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/PreferredShareWithFixedRateDividend> a owl:Class ;
+    rdfs:label "preferred share with fixed rate dividend" ;
+    skos:definition "preferred share whose dividends are set, typically according to the terms of the prospectus" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/PricePerShare> a owl:Class ;
+    rdfs:label "price per share" ;
+    skos:altLabel "share price" ;
+    skos:definition "price for one share of a given security at some point in time" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/PrivatelyHeldShare> a owl:Class ;
+    rdfs:label "privately held share"@en ;
+    skos:definition "share in a security that signifies ownership in an entity that is not publicly traded"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/QualifiedDividend> a owl:Class ;
+    rdfs:label "qualified dividend" ;
+    skos:definition "dividend that falls under capital gains tax rates that are lower than the income tax rates on unqualified (ordinary) dividends" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/RedeemablePreferredShare> a owl:Class ;
+    rdfs:label "redeemable preferred share" ;
+    skos:definition "preferred share that gives the issuer the right to redeem the stock under specified conditions" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/RedeemablePreferredShareWithExtendableMaturityDate> a owl:Class ;
+    rdfs:label "redeemable preferred share with extendable maturity date" ;
+    skos:definition "redeemable preferred share with a fixed maturity date whose issuer has the option to extend the maturity date" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/RedeemablePreferredShareWithExtendableRedemptionDate> a owl:Class ;
+    rdfs:label "redeemable preferred share with extendable redemption date" ;
+    skos:altLabel "extendible preferred share" ;
+    skos:definition "redeemable preferred share whose redemption date can be modified" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/RestrictedShare> a owl:Class ;
+    rdfs:label "restricted share"@en ;
+    skos:definition "share whose ownership/transfer/sale is subject to special conditions including country-specific restrictions"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/RestrictedVotingShare> a owl:Class ;
+    rdfs:label "restricted voting share"@en ;
+    skos:definition "share that confers less than one vote per share"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/RetractablePreferredShare> a owl:Class ;
+    rdfs:label "retractable preferred share" ;
+    skos:definition "preferred share that gives the owner (shareholder) the right to redeem the stock under specified conditions" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/RetractablePreferredShareWithExtendableMaturityDate> a owl:Class ;
+    rdfs:label "retractable preferred share with extendable maturity date" ;
+    skos:definition "retractable preferred share with a fixed maturity date whose issuer and/or holders have the option to extend the maturity date" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/RetractablePreferredShareWithExtendableRedemptionDate> a owl:Class ;
+    rdfs:label "retractable preferred share with extendable redemption date" ;
+    skos:altLabel "extendible preferred share" ;
+    skos:definition "retractable preferred share whose redemption date can be modified" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/Share> a owl:Class ;
+    rdfs:label "share"@en ;
+    skos:definition "financial instrument that signifies a unit of equity ownership in a corporation, or a unit of ownership in a mutual fund, or interest in a general or limited partnership, or a unit of ownership in a structured product, such as a real estate investment trust"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/ShareIssuer> a owl:Class ;
+    rdfs:label "share issuer" ;
+    skos:definition "issuer of securities that represent an ownership interest in something" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/SharePaymentStatus> a owl:Class ;
+    rdfs:label "share payment status" ;
+    skos:definition "classifier that specifies the overall payment status for shares issued" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/ShareYield> a owl:Class ;
+    rdfs:label "share yield"@en ;
+    skos:altLabel "dividend yield"@en,
+        "dividend-price ratio"@en ;
+    skos:definition "ratio of the annualized dividend per share divided by the (current) price per share"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/SingleVotingShare> a owl:Class ;
+    rdfs:label "single voting share"@en ;
+    skos:definition "share that has the right to exactly one vote"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/SoftRetractablePreferredShare> a owl:Class ;
+    rdfs:label "soft retractable preferred share" ;
+    skos:definition "retractable preferred share whose retraction value may be paid in cash or in an equal value of common stock of the issuer, at the option of the issuer" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/SpecialDividend> a owl:Class ;
+    rdfs:label "special dividend" ;
+    skos:definition "dividend that is paid to shareholders on a one-time basis" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/UnrestrictedShare> a owl:Class ;
+    rdfs:label "unrestricted share"@en ;
+    skos:definition "share whose ownership/transfer/sale is not subject to special conditions including country-specific restrictions"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/VariableInterestEntityShare> a owl:Class ;
+    rdfs:label "variable interest entity share"@en-US ;
+    skos:altLabel "VIE share"@en-GB ;
+    skos:definition "share that certifies ownership of a contractual right to a percentage of a company's profits" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/VotingRight> a owl:Class ;
+    rdfs:label "voting right" ;
+    skos:definition "contractual right that specifies shareholder voting entitlements, such as to elect directors, elect outside auditors, and vote on matters of corporate policy" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/confersNumberOfVotesPerShare> a owl:DatatypeProperty ;
+    rdfs:label "number of votes per share"@en ;
+    skos:definition "grants the right to vote on a per share basis to the shareholder"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/confersOwnershipOf> a owl:ObjectProperty ;
+    rdfs:label "confers ownership of" ;
+    skos:definition "grants ownership via contract"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasAdjustableDividendRate> a owl:ObjectProperty ;
+    rdfs:label "has adjustable dividend rate" ;
+    skos:definition "indicates a variable dividend rate, typically specified in the prospectus as a formula based on a benchmark or set at auction" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasAvailableShares> a owl:DatatypeProperty ;
+    rdfs:label "has available shares"@en ;
+    skos:definition "indicates the number of shares outstanding less those shares that are restricted, i.e., those that are available for trading"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasDistributionMethod> a owl:ObjectProperty ;
+    rdfs:label "has distribution method" ;
+    skos:definition "indicates the method by which dividend payments are to be distributed" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasDividend> a owl:ObjectProperty ;
+    rdfs:label "has dividend" ;
+    skos:definition "relates a share to a dividend that applies to that share, or that the share may pay" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasDividendDeclarationDate> a owl:ObjectProperty ;
+    rdfs:label "has declaration date" ;
+    skos:altLabel "has announcement date" ;
+    skos:definition "indicates a date on which an organization states that a dividend payment may be anticipated, including the the dividend amount and the ex-dividend and payment dates" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasDividendGracePeriod> a owl:ObjectProperty ;
+    rdfs:label "has dividend grace period" ;
+    skos:definition "indicates a period of time after a dividend payment becomes due, before the issuer is subject to penalties" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasEarliestRedemptionDate> a owl:ObjectProperty ;
+    rdfs:label "has earliest redemption date" ;
+    skos:definition "indicates a date on or after which a stock can be redeemed" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasExDividendDate> a owl:ObjectProperty ;
+    rdfs:label "has ex-dividend date" ;
+    skos:altLabel "has ex-date",
+        "has expected dividend date" ;
+    skos:definition "indicates a date on which a stock 'goes ex-dividend', typically about three weeks before the dividend is paid to shareholders of record" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasExtendableMaturityDate> a owl:DatatypeProperty ;
+    rdfs:label "has extendable maturity date" ;
+    skos:definition "indicates whether the issuer and/or holders of redeemable shares with a fixed maturity date have the option to extend the maturity date" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasExtendableRedemptionDate> a owl:DatatypeProperty ;
+    rdfs:label "has extendable redemption date" ;
+    skos:definition "indicates whether the issuer and/or holders of redeemable shares with a specified redemption date have the option to extend that date" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasFixedDividendRate> a owl:ObjectProperty ;
+    rdfs:label "has fixed dividend rate" ;
+    skos:definition "indicates a pre-arranged fixed dividend rate, typically specified in the prospectus, for a preferred share" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasFloatingStock> a owl:DatatypeProperty ;
+    rdfs:label "has floating stock"@en ;
+    skos:definition "indicates the number of shares that are available for trading, i.e., the number of shares outstanding less closely held shares (those held by insiders) and restricted shares"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasMinimumRedemptionPrice> a owl:ObjectProperty ;
+    rdfs:label "has minimum redemption price" ;
+    skos:definition "indicates the lowest market price above which a share may be redeemed" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasRecordDate> a owl:ObjectProperty ;
+    rdfs:label "has record date" ;
+    skos:altLabel "has date of record" ;
+    skos:definition "indicates the date on which the issuer checks to determine whether a party was on the company's books as a shareholder when required (i.e., they must have been on the books prior to the ex-dividend date), to identify who is eligible to receive the next dividend" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasRedemptionPremium> a owl:ObjectProperty ;
+    rdfs:label "has redemption premium" ;
+    skos:definition "indicates the premium price per share over the market price, if any, that must be paid in order to redeem the stock" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasShareClass> a owl:DatatypeProperty ;
+    rdfs:label "has share class"@en ;
+    skos:definition "indicates the class to which the share belongs, typically differentiated by privileges, such as voting rights"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasSharePaymentStatus> a owl:ObjectProperty ;
+    rdfs:label "has share payment status"@en ;
+    skos:definition "indicates the payment status for shares issued"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasSharesIssued> a owl:DatatypeProperty ;
+    rdfs:label "has shares issued"@en ;
+    skos:definition "indicates the actual number of shares held by shareholders (i.e., shares outstanding) and treasury shares"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasSharesOutstanding> a owl:DatatypeProperty ;
+    rdfs:label "has shares outstanding"@en ;
+    skos:definition "indicates the number of shares currently held by shareholders, including those held by retail investors, institutional investors and insiders, and typically available for trading"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasTreasuryShares> a owl:DatatypeProperty ;
+    rdfs:label "has treasury shares"@en ;
+    skos:definition "indicates the number of shares issued but not outstanding, including those that were available in the market at one time but have been repurchased by the company"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/hasVotingRestriction> a owl:DatatypeProperty ;
+    rdfs:label "has voting restriction"@en ;
+    skos:definition "specifies restrictions on voting rights, if any" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/isRedeemableAtIssuerOption> a owl:DatatypeProperty ;
+    rdfs:label "is redeemable at issuer option" ;
+    skos:definition "indicates whether the issuer has the option of initiating the buy-back, similar to a call feature" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/isRedeemableAtShareholderOption> a owl:DatatypeProperty ;
+    rdfs:label "is redeemable at shareholder option" ;
+    skos:definition "indicates whether the shareholder has the option of initiating the buy-back, similar to a put feature" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/isSeniorTo> a owl:ObjectProperty ;
+    rdfs:label "is senior to" ;
+    skos:definition "indicates that a given share (share class) has higher seniority than the related share, meaning that it gives the holder a higher claim on the assets of the issuer" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/specifiesConversionDate> a owl:ObjectProperty ;
+    rdfs:label "specifies conversion date" ;
+    skos:definition "indicates the date on which, or after which, conversion may occur" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/FinancialInstrumentIdentificationScheme> a owl:Class ;
+    rdfs:label "financial instrument identification scheme" ;
+    skos:definition "formal definition of the structure and application of a particular set of financial instrument identifiers" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/InternationalSecuritiesIdentificationNumber> a owl:Class ;
+    rdfs:label "international securities identification number" ;
+    skos:definition "security identifier that is defined as specified in ISO 6166, Securities and related financial instruments -- International securities identification numbering system (ISIN)" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/InternationalSecuritiesIdentificationNumberingScheme> a owl:Class ;
+    rdfs:label "international securities identification numbering scheme" ;
+    skos:definition "formal definition of the structure and application of a ISINs as defined in ISO 6166" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/ListedSecurityIdentifier> a owl:Class ;
+    rdfs:label "listed security identifier" ;
+    skos:definition "security identifier issued in the public domain and referred to in listings and other relevant publications" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/NationalNumberingAgency> a owl:Class ;
+    rdfs:label "national numbering agency" ;
+    skos:definition "registration authority responsible for issuing and managing National Securities Identifying Numbers for securities in accordance with the ISO 6166 standard in some jurisdiction (typically that of a country)" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/NationalSecuritiesIdentifyingNumber> a owl:Class ;
+    rdfs:label "National Securities Identifying Number" ;
+    skos:definition "generic, nine-digit alpha numeric code which identifies a fungible security, assigned by a national numbering agency under the ISO 6166 standard" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/NationalSecuritiesIdentifyingNumberRegistry> a owl:Class ;
+    rdfs:label "National Securities Identifying Number registry" ;
+    skos:definition "registry used by a national numbering agency to manage the financial instrument identifiers and related information that it registers" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/NationalSecuritiesIdentifyingNumberRegistryEntry> a owl:Class ;
+    rdfs:label "national numbering agency registry entry" ;
+    skos:definition "entry in a National Securities Identifying Number registry" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/NationalSecurityIdentificationScheme> a owl:Class ;
+    rdfs:label "national security identification scheme" ;
+    skos:definition "security identification scheme, defining the format and structure of a National Securities Identifying Number (NSIN), published nationally on behalf of a country" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/ProprietarySecurityIdentificationScheme> a owl:Class ;
+    rdfs:label "proprietary security identification scheme" ;
+    skos:definition "security identification scheme published by a commercial entity" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/ProprietarySecurityIdentifier> a owl:Class ;
+    rdfs:label "proprietary security identifier" ;
+    skos:definition "identifier supplied by a commercial entity" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/SecurityIdentificationScheme> a owl:Class ;
+    rdfs:label "security identification scheme" ;
+    skos:definition "formal definition of the structure and application of a particular set of securities identifiers" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/SecurityIdentifier> a owl:Class ;
+    rdfs:label "security identifier" ;
+    skos:definition "any publicly available identifier that is used to identify a security" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/SecurityRegistry> a owl:Class ;
+    rdfs:label "security registry" ;
+    skos:definition "registry used to manage security identifiers and related information" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/SecurityRegistryEntry> a owl:Class ;
+    rdfs:label "security registry entry" ;
+    skos:definition "record for a security in a securities registry" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/TickerSymbol> a owl:Class ;
+    rdfs:label "ticker symbol" ;
+    skos:definition "reassignable identifier of relatively short character string length that is unique within an exchange for a particular financial instrument or listing for that instrument" .
+

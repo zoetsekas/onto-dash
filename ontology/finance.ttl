@@ -4,53 +4,118 @@
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix fibo-fbc-caa: <https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/> .
+@prefix fibo-sec-id:  <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentification/> .
+@prefix fibo-fnd-acc: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
 
 # ---- vocabulary markers -------------------------------------------------
 fin:Measure   a owl:Class ; rdfs:comment "An aggregate business metric (not expressible in plain R2RML)." .
 fin:Dimension a owl:Class ; rdfs:comment "A property users may group or filter by." .
 
-# ---- classes -------------------------------------------------------------
-fin:Portfolio a owl:Class ; rdfs:label "Portfolio" ; skos:definition "A managed collection of positions." .
-fin:Security  a owl:Class ; rdfs:label "Security"  ; skos:definition "A tradable instrument." .
-fin:Position  a owl:Class ; rdfs:label "Position"  ; skos:definition "A holding of a security in a portfolio on a date." .
+# ---- classes (aligned with FIBO) -----------------------------------------
+fin:Portfolio a owl:Class ;
+    rdfs:label "Portfolio" ;
+    skos:definition "A managed collection of investment positions." ;
+    skos:closeMatch fibo-fbc-caa:InvestmentAccount .
+
+fin:Security a owl:Class ;
+    rdfs:label "Security" ;
+    skos:definition "A tradable financial instrument." ;
+    skos:closeMatch fibo-sec-id:FinancialInstrumentIdentification .
+
+fin:Position a owl:Class ;
+    rdfs:label "Position" ;
+    skos:definition "A holding of a security in a portfolio on a valuation date." .
 
 # ---- dimensions ----------------------------------------------------------
 fin:portfolioName a owl:DatatypeProperty, fin:Dimension ;
-    rdfs:label "Portfolio" ; skos:altLabel "portfolio name", "fund", "book" ;
+    rdfs:label "Portfolio" ; skos:altLabel "portfolio name", "fund", "book", "account" ;
+    skos:definition "Name of the managed investment portfolio or fund." ;
     rdfs:domain fin:Portfolio ; rdfs:range xsd:string .
+
 fin:strategy a owl:DatatypeProperty, fin:Dimension ;
-    rdfs:label "Strategy" ; skos:altLabel "investment strategy", "risk profile" ;
+    rdfs:label "Strategy" ; skos:altLabel "investment strategy", "risk profile", "mandate" ;
+    skos:definition "Investment mandate or risk profile of the portfolio." ;
     rdfs:domain fin:Portfolio ; rdfs:range xsd:string .
+
+fin:manager a owl:DatatypeProperty, fin:Dimension ;
+    rdfs:label "Manager" ; skos:altLabel "portfolio manager", "PM", "fund manager" ;
+    skos:definition "Lead portfolio manager responsible for the book." ;
+    rdfs:domain fin:Portfolio ; rdfs:range xsd:string .
+
+fin:benchmark a owl:DatatypeProperty, fin:Dimension ;
+    rdfs:label "Benchmark" ; skos:altLabel "benchmark index", "reference index" ;
+    skos:definition "Reference market index used to evaluate active performance." ;
+    rdfs:domain fin:Portfolio ; rdfs:range xsd:string .
+
 fin:sector a owl:DatatypeProperty, fin:Dimension ;
     rdfs:label "Sector" ; skos:altLabel "industry sector", "gics sector" ;
+    skos:definition "Industry classification of the issuing entity." ;
     rdfs:domain fin:Security ; rdfs:range xsd:string .
+
 fin:assetClass a owl:DatatypeProperty, fin:Dimension ;
-    rdfs:label "Asset Class" ; skos:altLabel "asset type" ;
+    rdfs:label "Asset Class" ; skos:altLabel "asset type", "instrument class" ;
+    skos:definition "Broad financial instrument category (Equity, ETF, Fixed Income)." ;
     rdfs:domain fin:Security ; rdfs:range xsd:string .
+
 fin:ticker a owl:DatatypeProperty, fin:Dimension ;
-    rdfs:label "Ticker" ; skos:altLabel "symbol" ;
+    rdfs:label "Ticker" ; skos:altLabel "symbol", "ticker symbol" ;
+    skos:definition "Exchange trading symbol identifying the security." ;
+    skos:closeMatch fibo-sec-id:TickerSymbol ;
     rdfs:domain fin:Security ; rdfs:range xsd:string .
+
+fin:isin a owl:DatatypeProperty, fin:Dimension ;
+    rdfs:label "ISIN" ; skos:altLabel "security id", "isin code" ;
+    skos:definition "International Securities Identification Number." ;
+    skos:closeMatch fibo-sec-id:InternationalSecuritiesIdentificationNumber ;
+    rdfs:domain fin:Security ; rdfs:range xsd:string .
+
 fin:currency a owl:DatatypeProperty, fin:Dimension ;
-    rdfs:label "Currency" ; skos:altLabel "ccy" ;
+    rdfs:label "Currency" ; skos:altLabel "ccy", "denomination currency" ;
+    skos:definition "ISO currency code in which the security is denominated." ;
+    skos:closeMatch fibo-fnd-acc:Currency ;
     rdfs:domain fin:Security ; rdfs:range xsd:string .
+
+fin:creditRating a owl:DatatypeProperty, fin:Dimension ;
+    rdfs:label "Credit Rating" ; skos:altLabel "rating", "risk rating" ;
+    skos:definition "Credit quality tier assigned to the issuer or security." ;
+    rdfs:domain fin:Security ; rdfs:range xsd:string .
+
 fin:asOfDate a owl:DatatypeProperty, fin:Dimension ;
     rdfs:label "As-of Date" ; skos:altLabel "date", "valuation date", "position date" ;
+    skos:definition "Valuation date of the position snapshot." ;
     rdfs:domain fin:Position ; rdfs:range xsd:date .
 
 # ---- measure inputs (properties, not user-facing dimensions) ------------
-fin:quantity a owl:DatatypeProperty ; rdfs:label "Quantity" ; rdfs:domain fin:Position ; rdfs:range xsd:decimal .
-fin:price    a owl:DatatypeProperty ; rdfs:label "Price"    ; rdfs:domain fin:Position ; rdfs:range xsd:decimal .
+fin:quantity        a owl:DatatypeProperty ; rdfs:label "Quantity"         ; rdfs:domain fin:Position ; rdfs:range xsd:decimal .
+fin:price           a owl:DatatypeProperty ; rdfs:label "Price"            ; rdfs:domain fin:Position ; rdfs:range xsd:decimal .
+fin:bookCost        a owl:DatatypeProperty ; rdfs:label "Book Cost"        ; rdfs:domain fin:Position ; rdfs:range xsd:decimal .
+fin:dailyReturn     a owl:DatatypeProperty ; rdfs:label "Daily Return"     ; rdfs:domain fin:Position ; rdfs:range xsd:decimal .
+fin:benchmarkReturn a owl:DatatypeProperty ; rdfs:label "Benchmark Return" ; rdfs:domain fin:Position ; rdfs:range xsd:decimal .
+fin:riskFreeRate    a owl:DatatypeProperty ; rdfs:label "Risk-Free Rate"   ; rdfs:domain fin:Position ; rdfs:range xsd:decimal .
+fin:dailyVolatility a owl:DatatypeProperty ; rdfs:label "Daily Volatility" ; rdfs:domain fin:Position ; rdfs:range xsd:decimal .
+fin:trackingError   a owl:DatatypeProperty ; rdfs:label "Tracking Error"   ; rdfs:domain fin:Position ; rdfs:range xsd:decimal .
+fin:beta            a owl:DatatypeProperty ; rdfs:label "Beta"             ; rdfs:domain fin:Position ; rdfs:range xsd:decimal .
 
 # ---- relationships -------------------------------------------------------
 fin:heldIn     a owl:ObjectProperty ; rdfs:domain fin:Position ; rdfs:range fin:Portfolio .
 fin:ofSecurity a owl:ObjectProperty ; rdfs:domain fin:Position ; rdfs:range fin:Security .
 
 # ---- measures ------------------------------------------------------------
-# fin:expression refers to datatype properties of fin:onClass as {localName}.
 fin:MarketValue a fin:Measure ;
     rdfs:label "Market Value" ; skos:altLabel "MV", "aum", "assets under management", "notional value" ;
     skos:definition "Quantity multiplied by price, summed over the selected positions." ;
     fin:onClass fin:Position ; fin:aggregation "SUM" ; fin:expression "{quantity} * {price}" .
+
+fin:BookValue a fin:Measure ;
+    rdfs:label "Book Value" ; skos:altLabel "cost basis", "invested capital", "book cost" ;
+    skos:definition "Quantity multiplied by unit book cost, summed over the selected positions." ;
+    fin:onClass fin:Position ; fin:aggregation "SUM" ; fin:expression "{quantity} * {bookCost}" .
+
+fin:UnrealizedPnL a fin:Measure ;
+    rdfs:label "Unrealized PnL" ; skos:altLabel "unrealized gain", "mark-to-market pnl", "paper profit", "pnl" ;
+    skos:definition "Mark-to-market profit or loss: (price minus book cost) times quantity." ;
+    fin:onClass fin:Position ; fin:aggregation "SUM" ; fin:expression "({price} - {bookCost}) * {quantity}" .
 
 fin:TotalQuantity a fin:Measure ;
     rdfs:label "Total Quantity" ; skos:altLabel "units", "shares held" ;
@@ -58,11 +123,41 @@ fin:TotalQuantity a fin:Measure ;
     fin:onClass fin:Position ; fin:aggregation "SUM" ; fin:expression "{quantity}" .
 
 fin:PositionCount a fin:Measure ;
-    rdfs:label "Position Count" ; skos:altLabel "number of positions", "holdings count" ;
-    skos:definition "Number of position rows." ;
+    rdfs:label "Position Count" ; skos:altLabel "number of positions", "holdings count", "trading days" ;
+    skos:definition "Number of position observations." ;
     fin:onClass fin:Position ; fin:aggregation "COUNT" ; fin:expression "*" .
 
 fin:AveragePrice a fin:Measure ;
-    rdfs:label "Average Price" ; skos:altLabel "avg price" ;
+    rdfs:label "Average Price" ; skos:altLabel "avg price", "mean price" ;
     skos:definition "Simple (unweighted) average of position prices." ;
     fin:onClass fin:Position ; fin:aggregation "AVG" ; fin:expression "{price}" .
+
+fin:PortfolioReturn a fin:Measure ;
+    rdfs:label "Portfolio Return" ; skos:altLabel "daily return", "total return", "period return" ;
+    skos:definition "Average daily return across selected positions." ;
+    fin:onClass fin:Position ; fin:aggregation "AVG" ; fin:expression "{dailyReturn}" .
+
+fin:BenchmarkReturn a fin:Measure ;
+    rdfs:label "Benchmark Return" ; skos:altLabel "index return", "benchmark perf" ;
+    skos:definition "Average daily return of the reference benchmark." ;
+    fin:onClass fin:Position ; fin:aggregation "AVG" ; fin:expression "{benchmarkReturn}" .
+
+fin:RiskFreeRate a fin:Measure ;
+    rdfs:label "Risk-Free Rate" ; skos:altLabel "rf", "t-bill rate", "treasury rate" ;
+    skos:definition "Daily risk-free benchmark rate." ;
+    fin:onClass fin:Position ; fin:aggregation "AVG" ; fin:expression "{riskFreeRate}" .
+
+fin:DailyVolatility a fin:Measure ;
+    rdfs:label "Daily Volatility" ; skos:altLabel "volatility", "sigma", "return std dev" ;
+    skos:definition "Daily return standard deviation." ;
+    fin:onClass fin:Position ; fin:aggregation "AVG" ; fin:expression "{dailyVolatility}" .
+
+fin:TrackingError a fin:Measure ;
+    rdfs:label "Tracking Error" ; skos:altLabel "active risk", "te" ;
+    skos:definition "Standard deviation of active return relative to benchmark." ;
+    fin:onClass fin:Position ; fin:aggregation "AVG" ; fin:expression "{trackingError}" .
+
+fin:PortfolioBeta a fin:Measure ;
+    rdfs:label "Portfolio Beta" ; skos:altLabel "beta", "market sensitivity" ;
+    skos:definition "Average market beta sensitivity across selected positions." ;
+    fin:onClass fin:Position ; fin:aggregation "AVG" ; fin:expression "{beta}" .

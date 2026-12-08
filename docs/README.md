@@ -23,6 +23,8 @@ Design is captured here first; implementation follows the workstreams.
 | [0012](adr/0012-fastapi-react-websocket-ui-stack.md) | FastAPI, React and WebSockets as the primary UI stack | Accepted (Streamlit clause superseded by 0013) |
 | [0013](adr/0013-nodejs-react-frontend-no-streamlit.md) | Node.js and React front end; Streamlit removed | Accepted |
 | [0014](adr/0014-language-server-for-business-terms.md) | Language server (LSP) for business-term autocomplete and diagnostics | Accepted (client details open) |
+| [0015](adr/0015-mathjson-derived-formulas.md) | MathJSON subset for ad-hoc derived measure formulas | Accepted |
+| [0016](adr/0016-gemma-lora-and-gradio-workbench.md) | Gemma-4-E4B LoRA authoring track and Gradio ML workbench | Accepted |
 
 ## Workstream index
 | WS | Title | Status |

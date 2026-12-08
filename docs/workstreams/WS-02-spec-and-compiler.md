@@ -1,10 +1,11 @@
 # WS-02: Spec and compiler
 
-- ADRs: 0002, 0004, 0005, 0010
+- ADRs: 0002, 0004, 0005, 0010, 0015
 - Goal: a spec language rich enough for the first dashboards, compiled deterministically.
 
 ## Scope
 - Spec schema versioning.
+- Strict MathJSON subset (`Add`, `Subtract`, `Multiply`, `Divide`, `Power`, `Sqrt`, `Ln`, `Exp`, `Abs`, `Negate`) in `spec/dashboard.schema.json` and `compiler/compile.py` with safe division (`NULLIF(..., 0)`) and combined lineage (ADR 0015).
 - Multi-hop joins, time grains and date ranges, top-N, comparisons (period over period, vs benchmark).
 - Derived and weighted measures (ratios, weighted averages, as-of handling) inside the compiler; metrics-layer triggers are in ADR 0010.
 - Structured errors usable by an LLM retry loop.

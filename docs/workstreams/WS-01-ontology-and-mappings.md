@@ -4,8 +4,8 @@
 - Goal: a reviewed finance vocabulary and R2RML bindings for the real schema.
 
 ## Scope
-- Finance ontology: classes, dimensions, measures, labels, synonyms, definitions. Align with FIBO where it fits.
-- R2RML mappings for the production schema, including joins.
+- Finance ontology: classes, dimensions, measures, labels, synonyms, definitions. Align with FIBO (download and extract focused finance modules: portfolios/funds, securities, positions, pricing/valuations, returns/risk).
+- R2RML mappings for the sample and production schemas, including joins, plus expanded sample SQLite database (`data/build_sample_db.py`).
 - SHACL shapes and lint checks: every dimension has exactly one binding, labels and synonyms are unique,
   every measure has a definition, expressions reference real properties.
 - Process for LLM-drafted terms and mappings with human review.

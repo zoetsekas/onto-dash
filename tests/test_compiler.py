@@ -112,3 +112,60 @@ def test_total_equals_sum_of_breakdown(cat, db):
 def test_interpretation_echo(cat):
     w = widget(by=["Sector"], filters=[{"term": "date", "op": "=", "value": "@latest"}])
     assert interpretation(cat, w) == "Market Value by Sector | As-of Date = latest available"
+
+
+def test_mathjson_schema_and_execution(cat, db):
+    spec = {
+        "title": "Derived metrics",
+        "widgets": [
+            {
+                "id": "vwap_by_ticker",
+                "type": "bar",
+                "measure": ["Divide", "Market Value", "Total Quantity"],
+                "by": ["Ticker"],
+                "filters": [{"term": "As-of Date", "op": "=", "value": "@latest"}],
+                "sort": {"by": "value", "dir": "desc"},
+            },
+            {
+                "id": "scaled_ratio",
+                "type": "kpi",
+                "measure": ["Multiply", ["Divide", "Market Value", "Position Count"], ["Sqrt", 4]],
+                "filters": [{"term": "As-of Date", "op": "=", "value": "@latest"}],
+            },
+        ],
+    }
+    compiled = compile_spec(cat, spec)
+    vwap, scaled = compiled[0], compiled[1]
+    assert "NULLIF" in vwap.sql
+    assert vwap.columns == ["Ticker", "value"]
+    assert "Market Value" in vwap.lineage and "Total Quantity" in vwap.lineage
+
+    got = dict(db.execute(vwap.sql, vwap.params).fetchall())
+    expected = dict(
+        db.execute(
+            """SELECT s.ticker, CAST(SUM(x.quantity * x.price) AS REAL) / NULLIF(SUM(x.quantity), 0)
+               FROM position x JOIN security s USING (security_id)
+               WHERE x.as_of_date = (SELECT MAX(as_of_date) FROM position)
+               GROUP BY s.ticker"""
+        ).fetchall()
+    )
+    assert got == pytest.approx(expected)
+
+    scaled_val = db.execute(scaled.sql, scaled.params).fetchone()[0]
+    expected_scaled = db.execute(
+        """SELECT (CAST(SUM(quantity * price) AS REAL) / NULLIF(COUNT(*), 0)) * 2.0
+           FROM position WHERE as_of_date = (SELECT MAX(as_of_date) FROM position)"""
+    ).fetchone()[0]
+    assert scaled_val == pytest.approx(expected_scaled)
+
+
+def test_mathjson_rejects_bad_operator_or_constant_only(cat):
+    with pytest.raises(SpecError):
+        validate_spec({"title": "x", "widgets": [{"id": "a", "type": "kpi", "measure": ["Sin", "Market Value"]}]})
+    with pytest.raises(SpecError):
+        compile_widget(cat, widget(type="kpi", measure=["Add", 1, 2]))
+
+
+def test_mathjson_interpretation(cat):
+    w = widget(type="kpi", measure=["Multiply", ["Divide", "MV", "Total Quantity"], 100])
+    assert interpretation(cat, w) == "((Market Value / Total Quantity) * 100)"

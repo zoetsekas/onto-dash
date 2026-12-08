@@ -1,11 +1,12 @@
 # WS-03: Renderers
 
-- ADRs: 0006, 0012, 0013
+- ADRs: 0006, 0012, 0013, 0016
 - Goal: render any valid spec in the target UI stacks.
 
 ## Scope
 - Streamlit is removed (ADR 0013).
-- React + TypeScript renderer for the spec's widget library, built with Node tooling (Vite) and served with the FastAPI backend (ADRs 0012, 0013); the live-editing behavior is WS-09.
+- React + TypeScript renderer for the spec's widget library (`kpi`, `bar`, `line`, `table`), built with Node tooling (Vite) and served with the FastAPI backend (ADRs 0012, 0013); the live-editing behavior is WS-09.
+- Gradio ML workbench (ADR 0016) embeds the `web/` React preview rather than implementing separate Python chart widgets.
 - TypeScript types generated from `spec/dashboard.schema.json`; client-side validation with ajv.
 - Optional later: deterministic template generation of standalone apps, if still needed.
 - Phase 3 (only if needed): sandboxed LLM-written custom components.

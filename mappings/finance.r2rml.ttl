@@ -6,21 +6,32 @@ map:Portfolio a rr:TriplesMap ;
     rr:logicalTable [ rr:tableName "portfolio" ] ;
     rr:subjectMap [ rr:template "http://example.org/finance/portfolio/{portfolio_id}" ; rr:class fin:Portfolio ] ;
     rr:predicateObjectMap [ rr:predicate fin:portfolioName ; rr:objectMap [ rr:column "name" ] ] ;
-    rr:predicateObjectMap [ rr:predicate fin:strategy ; rr:objectMap [ rr:column "strategy" ] ] .
+    rr:predicateObjectMap [ rr:predicate fin:strategy ; rr:objectMap [ rr:column "strategy" ] ] ;
+    rr:predicateObjectMap [ rr:predicate fin:manager ; rr:objectMap [ rr:column "manager" ] ] ;
+    rr:predicateObjectMap [ rr:predicate fin:benchmark ; rr:objectMap [ rr:column "benchmark" ] ] .
 
 map:Security a rr:TriplesMap ;
     rr:logicalTable [ rr:tableName "security" ] ;
     rr:subjectMap [ rr:template "http://example.org/finance/security/{security_id}" ; rr:class fin:Security ] ;
     rr:predicateObjectMap [ rr:predicate fin:ticker ; rr:objectMap [ rr:column "ticker" ] ] ;
+    rr:predicateObjectMap [ rr:predicate fin:isin ; rr:objectMap [ rr:column "isin" ] ] ;
     rr:predicateObjectMap [ rr:predicate fin:sector ; rr:objectMap [ rr:column "sector" ] ] ;
     rr:predicateObjectMap [ rr:predicate fin:assetClass ; rr:objectMap [ rr:column "asset_class" ] ] ;
-    rr:predicateObjectMap [ rr:predicate fin:currency ; rr:objectMap [ rr:column "currency" ] ] .
+    rr:predicateObjectMap [ rr:predicate fin:currency ; rr:objectMap [ rr:column "currency" ] ] ;
+    rr:predicateObjectMap [ rr:predicate fin:creditRating ; rr:objectMap [ rr:column "credit_rating" ] ] .
 
 map:Position a rr:TriplesMap ;
     rr:logicalTable [ rr:tableName "position" ] ;
     rr:subjectMap [ rr:template "http://example.org/finance/position/{position_id}" ; rr:class fin:Position ] ;
     rr:predicateObjectMap [ rr:predicate fin:quantity ; rr:objectMap [ rr:column "quantity" ] ] ;
     rr:predicateObjectMap [ rr:predicate fin:price ; rr:objectMap [ rr:column "price" ] ] ;
+    rr:predicateObjectMap [ rr:predicate fin:bookCost ; rr:objectMap [ rr:column "book_cost" ] ] ;
+    rr:predicateObjectMap [ rr:predicate fin:dailyReturn ; rr:objectMap [ rr:column "daily_return" ] ] ;
+    rr:predicateObjectMap [ rr:predicate fin:benchmarkReturn ; rr:objectMap [ rr:column "benchmark_return" ] ] ;
+    rr:predicateObjectMap [ rr:predicate fin:riskFreeRate ; rr:objectMap [ rr:column "risk_free_rate" ] ] ;
+    rr:predicateObjectMap [ rr:predicate fin:dailyVolatility ; rr:objectMap [ rr:column "daily_volatility" ] ] ;
+    rr:predicateObjectMap [ rr:predicate fin:trackingError ; rr:objectMap [ rr:column "tracking_error" ] ] ;
+    rr:predicateObjectMap [ rr:predicate fin:beta ; rr:objectMap [ rr:column "beta" ] ] ;
     rr:predicateObjectMap [ rr:predicate fin:asOfDate ; rr:objectMap [ rr:column "as_of_date" ] ] ;
     rr:predicateObjectMap [
         rr:predicate fin:heldIn ;
