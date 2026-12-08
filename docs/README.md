@@ -22,6 +22,7 @@ Design is captured here first; implementation follows the workstreams.
 | [0011](adr/0011-live-chat-and-preview-editing.md) | Live chat-and-preview editing with spec patches | Accepted |
 | [0012](adr/0012-fastapi-react-websocket-ui-stack.md) | FastAPI, React and WebSockets as the primary UI stack | Accepted (Streamlit clause superseded by 0013) |
 | [0013](adr/0013-nodejs-react-frontend-no-streamlit.md) | Node.js and React front end; Streamlit removed | Accepted |
+| [0014](adr/0014-language-server-for-business-terms.md) | Language server (LSP) for business-term autocomplete and diagnostics | Accepted (client details open) |
 
 ## Workstream index
 | WS | Title | Status |
@@ -35,5 +36,6 @@ Design is captured here first; implementation follows the workstreams.
 | [WS-07](workstreams/WS-07-evaluation.md) | Evaluation and quality | Started (unit tests only) |
 | [WS-08](workstreams/WS-08-platform.md) | Platform and developer experience | Not started |
 | [WS-09](workstreams/WS-09-live-editing.md) | Live chat-and-preview editing | Not started |
+| [WS-10](workstreams/WS-10-language-service.md) | Language service (LSP) | Not started |
 
 "Started" means a thin prototype slice exists in this repo; it does not mean the workstream is done.

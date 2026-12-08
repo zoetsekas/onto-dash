@@ -9,7 +9,7 @@ Finance users should not need to guess what the system understands or learn prom
 
 ## Decision
 Derive guidance from the ontology and compiler:
-- Browsable glossary with definitions and synonyms; autocomplete in the prompt box that inserts term chips.
+- Browsable glossary with definitions and synonyms; autocomplete in the prompt box that inserts term chips (implemented through the language server of ADR 0014).
 - Role-based template gallery and example prompts generated from the ontology with real values.
 - Optional guided-slot builder ("Show [measure] by [dimension] for [filter] over [period] as [chart]").
 - Clarifying questions for ambiguous terms instead of guessing; explicit message plus suggestions for
