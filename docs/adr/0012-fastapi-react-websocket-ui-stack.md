@@ -1,6 +1,6 @@
 # ADR 0012: FastAPI, React and WebSockets as the primary UI stack
 
-- Status: Accepted
+- Status: Accepted; Streamlit clause superseded by ADR 0013
 - Date: 2026-12-07
 - Workstreams: WS-03, WS-09
 - Amends: ADR 0006 (changes the order of renderer phases)

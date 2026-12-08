@@ -1,6 +1,6 @@
 # ADR 0006: Spec-interpreting renderer first, code generation later
 
-- Status: Accepted; phase ordering amended by ADR 0012
+- Status: Accepted; phase ordering amended by ADR 0012; Streamlit later removed by ADR 0013
 - Date: 2026-12-07
 - Workstreams: WS-03
 
