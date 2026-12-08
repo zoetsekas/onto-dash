@@ -9,3 +9,4 @@ checkpoints/
 ontology/fibo/
 web/node_modules/
 web/dist/
+*.mp4
