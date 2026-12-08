@@ -4,7 +4,7 @@
 - Goal: reproducible development and deployment.
 
 ## Scope
-Local stack (database, optional Ontop via docker compose), CI (tests, lint, schema validation),
+Local stack (DuckDB or SQLite files, a local OIDC provider for development), CI (tests, lint, schema validation),
 configuration for data sources, packaging and deployment of the renderer, repository conventions.
 
 ## Current state

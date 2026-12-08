@@ -4,8 +4,13 @@
 - Goal: safe access to financial data and a complete audit trail.
 
 ## Scope
-User and role model, row-level security and entitlements placement, read-only execution, audit log of
-specs and queries, handling of delayed or restricted data, review gate for custom components.
+- OIDC single sign-on: token validation for HTTP and WebSocket, role and group claims mapped to entitlements.
+- Declarative entitlement policy (row, term and recency rules), fail-closed, version-controlled, with a review process.
+- Compiler enforcement: predicate injection, term access checks, cache keys including the entitlement fingerprint.
+- Database enforcement when the engine supports it (PostgreSQL row-level security or per-role views); read-only connections now.
+- Append-only audit log of specs, patches, compiled queries and policy versions.
+- Vocabulary and value filtering for the LLM tools and the language server.
+- Review gate and sandbox for custom components.
 
 ## Current state
 Parameterized filters with an injection test; SQLite opened read-only in the renderer. Nothing else.
@@ -13,5 +18,10 @@ Parameterized filters with an injection test; SQLite opened read-only in the ren
 ## Exit criteria
 Entitlement tests pass for each role; audit log reproduces any displayed number from stored spec and query.
 
-## Blocked on
-ADR 0010 (where RLS lives) and the real data source.
+## Go-live condition
+Multi-user production requires a database with native row-level security (ADR 0009). Until then the compiler
+is the only enforcement and the data file must not be directly reachable by users.
+
+## Open questions
+Policy file format and ownership; identity provider and claim names; whether restricted terms are hidden
+or shown as unavailable.

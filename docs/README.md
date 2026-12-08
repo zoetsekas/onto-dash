@@ -17,8 +17,8 @@ Design is captured here first; implementation follows the workstreams.
 | [0006](adr/0006-spec-interpreting-renderer-before-code-generation.md) | Spec-interpreting renderer first, code generation later | Accepted (amended by 0012) |
 | [0007](adr/0007-llm-adaptation-strategy.md) | Prompting and tools before skills, plugins or LoRA | Proposed |
 | [0008](adr/0008-guided-prompting-ux.md) | Ontology-driven guidance for users | Proposed |
-| [0009](adr/0009-security-and-governance.md) | Security, entitlements and auditability | Proposed |
-| [0010](adr/0010-query-execution-backend.md) | Query execution backend (in-process SQL vs Ontop vs metrics layer) | Proposed |
+| [0009](adr/0009-security-and-governance.md) | Security, entitlements and auditability | Accepted |
+| [0010](adr/0010-query-execution-backend.md) | Query execution backend (in-process SQL now; metrics layer on triggers) | Accepted |
 | [0011](adr/0011-live-chat-and-preview-editing.md) | Live chat-and-preview editing with spec patches | Accepted |
 | [0012](adr/0012-fastapi-react-websocket-ui-stack.md) | FastAPI, React and WebSockets as the primary UI stack | Accepted (Streamlit clause superseded by 0013) |
 | [0013](adr/0013-nodejs-react-frontend-no-streamlit.md) | Node.js and React front end; Streamlit removed | Accepted |

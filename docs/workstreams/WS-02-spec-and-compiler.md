@@ -6,9 +6,10 @@
 ## Scope
 - Spec schema versioning.
 - Multi-hop joins, time grains and date ranges, top-N, comparisons (period over period, vs benchmark).
-- Derived and weighted measures (depends on ADR 0010).
+- Derived and weighted measures (ratios, weighted averages, as-of handling) inside the compiler; metrics-layer triggers are in ADR 0010.
 - Structured errors usable by an LLM retry loop.
-- Optional SPARQL or Ontop backend if ADR 0010 selects it.
+- Executor interface with DuckDB and SQLite executors, dialect handling (evaluate sqlglot), and a later PostgreSQL executor (ADR 0010).
+- Entitlement injection hook: policy predicates added to every compiled query (ADR 0009).
 
 ## Deliverables
 Schema versions, compiler with golden tests, error format, backend interface.

@@ -1,6 +1,6 @@
 # ADR 0004: Measures are declared in the ontology, not in R2RML
 
-- Status: Accepted (execution layer tracked in ADR 0010)
+- Status: Accepted (execution layer settled by ADR 0010)
 - Date: 2026-12-07
 - Workstreams: WS-01, WS-02
 
@@ -17,8 +17,8 @@ single-table aggregates (SUM, COUNT, AVG, MIN, MAX) are supported in the prototy
 
 ## Alternatives considered
 - SQL views or `rr:sqlQuery` in R2RML: pushes metric logic into mappings and hides it from the vocabulary.
-- An external metrics layer (Cube, dbt MetricFlow): likely the right home for complex measures; evaluated
-  under ADR 0010.
+- An external metrics layer (Cube, dbt MetricFlow): likely the right home for complex measures; revisit
+  triggers are in ADR 0010.
 
 ## Consequences
 - Weighted and ratio measures, time-weighted returns and point-in-time logic are not expressible yet.
