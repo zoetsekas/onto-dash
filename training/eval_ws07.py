@@ -69,7 +69,8 @@ def evaluate(
                 con.execute(c.sql, c.params).fetchall()
             exec_ok += 1
             pred_measures = [w.get("measure") for w in pred.get("widgets", [])]
-            gold_measures = [w.get("measure") for w in r["spec"].get("widgets", [])]
+            gold_spec = r["spec"] if "spec" in r else json.loads(r["spec_json"])
+            gold_measures = [w.get("measure") for w in gold_spec.get("widgets", [])]
             if pred_measures == gold_measures:
                 exact_measure_ok += 1
         except Exception:

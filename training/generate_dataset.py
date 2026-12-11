@@ -229,8 +229,9 @@ def build_datasets(train_n: int = 2400, eval_n: int = 120) -> tuple[Path, Path]:
             except Exception:
                 continue
             slice_terms = retrieve_ontology_slice(cat, req, required_labels=req_terms, max_measures=8, max_dimensions=8)
-            msgs = build_messages(req, slice_terms, target_json=json.dumps(spec, separators=(",", ":")))
-            rows.append({"messages": msgs, "request": req, "spec": spec})
+            spec_str = json.dumps(spec, separators=(",", ":"))
+            msgs = build_messages(req, slice_terms, target_json=spec_str)
+            rows.append({"messages": msgs, "request": req, "spec_json": spec_str})
 
         out_path.parent.mkdir(parents=True, exist_ok=True)
         with out_path.open("w", encoding="utf-8") as f:
